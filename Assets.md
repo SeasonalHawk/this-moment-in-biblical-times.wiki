@@ -1,200 +1,54 @@
-# Assets
-
-Branding system, Midjourney prompt library, and PWA configuration for This Moment in Biblical Times.
-
----
-
-## Branding System
-
-### Logo Files
-
-| File | Dimensions | Purpose |
-|------|-----------|---------|
-| `public/logo-full.png` | Wide format | Midjourney cinematic logo — header display, OG/Twitter social cards |
-| `public/logo-icon.png` | 1024x1024 | Midjourney app icon — source image for all favicon derivatives |
-| `public/logo.svg` | Scalable | Flat SVG timeline motif — inline/themeable use cases |
-
-### Favicon System
-
-| File | Size | Purpose |
-|------|------|---------|
-| `public/favicon.ico` | 16/32/48px | Multi-size ICO for browser tabs |
-| `public/favicon-16x16.png` | 16x16 | Standard small favicon |
-| `public/favicon-32x32.png` | 32x32 | Standard large favicon |
-| `public/apple-touch-icon.png` | 180x180 | iOS home screen bookmark icon |
-| `public/android-chrome-192x192.png` | 192x192 | Android PWA icon (standard) |
-| `public/android-chrome-512x512.png` | 512x512 | Android PWA icon (splash screen) |
-
-### PWA Manifest
-
-`public/site.webmanifest` — standalone display mode, stone-950 background (`#0c0a09`), amber theme color (`#f59e0b`).
-
-### Background Music
-
-`public/audio/this-moment-is-wrong-somehow.mp3` — Biblical Times ambient soundtrack. Served as a static file (zero per-request cost). Loops at 17% volume with 2s fade-in and 3s fade-out during narration.
-
----
-
-## Midjourney Image Generation Guide — Loading Carousel
-
-### Quick Reference
-
-| Spec | Value |
-|------|-------|
-| **Total images** | 11 |
-| **Dimensions** | 768 x 432 (16:9) |
-| **Format** | WebP or JPG |
-| **Target size** | < 100KB each |
-| **Save to** | `public/loading/` |
-
----
-
-### Story Phase — Archive/Discovery Theme (5 images)
-
-#### 1. story-1.webp
-
-**Message:** "Searching the archives..."
-
-```
-A dimly lit ancient archive room, towering wooden shelves filled with leather-bound books and scrolls, dust particles floating in golden lamplight, warm amber tones, cinematic wide shot --ar 16:9 --v 6.1
-```
-
----
-
-#### 2. story-2.webp
-
-**Message:** "Consulting the scrolls..."
-
-```
-An ornate reading desk with unfurled parchment scrolls, brass instruments and a magnifying glass, candlelight casting warm shadows, scholarly atmosphere, cinematic --ar 16:9 --v 6.1
-```
-
----
-
-#### 3. story-3.webp
-
-**Message:** "Dusting off the records..."
-
-```
-Hands carefully lifting a dusty leather journal from a wooden crate in a historical vault, motes of dust catching golden light, sepia and amber palette, cinematic --ar 16:9 --v 6.1
-```
-
----
-
-#### 4. story-4.webp
-
-**Message:** "Decoding an ancient manuscript..."
-
-```
-A mysterious illuminated manuscript on a stone desk, magnifying lens hovering over faded calligraphy, dramatic chiaroscuro lighting, warm gold and deep shadows, cinematic --ar 16:9 --v 6.1
-```
-
----
-
-#### 5. story-5.webp
-
-**Message:** "Opening the vault of forgotten stories..."
-
-```
-A massive stone vault door slowly opening, golden light streaming through the gap revealing shelves of ancient artifacts, dramatic perspective, warm amber glow, cinematic --ar 16:9 --v 6.1
-```
-
----
-
-### Audio Phase — Voyagers! Time-Travel Theme (6 images)
-
-#### 6. audio-1.webp
-
-**Message:** "The Omni is locked on — engaging time coordinates..."
-
-```
-A futuristic handheld device with glowing dials and coordinates display, swirling temporal energy around it, teal and gold light effects, sci-fi adventure aesthetic, cinematic --ar 16:9 --v 6.1
-```
-
----
-
-#### 7. audio-2.webp
-
-**Message:** "Firing up the time machine..."
-
-```
-A brass and crystal time machine console powering up with crackling energy, spinning gears and glowing panels, steampunk meets sci-fi, warm amber and electric blue, cinematic --ar 16:9 --v 6.1
-```
-
----
-
-#### 8. audio-3.webp
-
-**Message:** "The pilot is charting a course through history..."
-
-```
-A navigator at a futuristic holographic star map showing historical timelines, constellations of dates and events floating in golden light, cinematic wide shot --ar 16:9 --v 6.1
-```
-
----
-
-#### 9. audio-4.webp
-
-**Message:** "Calibrating the temporal compass..."
-
-```
-An ornate steampunk compass with glowing temporal symbols instead of cardinal directions, energy arcs between brass arms, dramatic close-up, gold and teal glow, cinematic --ar 16:9 --v 6.1
-```
-
----
-
-#### 10. audio-5.webp
-
-**Message:** "Spinning up the portal — adventure awaits..."
-
-```
-A swirling time portal opening in an ancient stone archway, golden energy spiraling inward, a silhouette about to step through, dramatic lighting, cinematic --ar 16:9 --v 6.1
-```
-
----
-
-#### 11. audio-6.webp
-
-**Message:** "The green light is flashing — history needs us..."
-
-```
-A dramatic green signal light flashing on a futuristic command console, urgent atmosphere, reflections on polished surfaces, green and amber lighting, adventure-ready mood, cinematic --ar 16:9 --v 6.1
-```
-
----
-
-### After Generating
-
-#### Resize and optimize (ImageMagick example)
-
-```bash
-# Single file
-convert input.png -resize 768x432 -quality 80 public/loading/story-1.webp
-
-# Batch (if all PNGs are in a folder)
-for f in story-*.png; do convert "$f" -resize 768x432 -quality 80 "public/loading/${f%.png}.webp"; done
-for f in audio-*.png; do convert "$f" -resize 768x432 -quality 80 "public/loading/${f%.png}.webp"; done
-```
-
-#### Final directory structure
-
-```
-public/loading/
-├── story-1.webp
-├── story-2.webp
-├── story-3.webp
-├── story-4.webp
-├── story-5.webp
-├── audio-1.webp
-├── audio-2.webp
-├── audio-3.webp
-├── audio-4.webp
-├── audio-5.webp
-└── audio-6.webp
-```
-
-Once all 11 images are in `public/loading/`, let Claude know and the carousel code will be built.
-
----
-
-*Built with Kajiro IQ Pro | Kenneth Benavides | https://kajiro.org*
+# Assets & Branding
+
+## Color Palette
+
+| Color | Hex | Usage |
+|-------|-----|-------|
+| Indigo 950 | `#1e1b4b` | Background |
+| Indigo 900 | `#312e81` | Card backgrounds |
+| Indigo 800 | `#3730a3` | Secondary surfaces |
+| Amber 500 | `#f59e0b` | Primary accent, CTA buttons |
+| Amber 400 | `#fbbf24` | Hover states, headings |
+| Amber 300 | `#fcd34d` | Theme badges, highlights |
+| Cream (Amber 50) | `#fef3c7` | Primary text |
+| Indigo 200 | `#c7d2fe` | Secondary text |
+| Indigo 400 | `#818cf8` | Muted text, icons |
+
+## Typography
+
+| Element | Font | Weight |
+|---------|------|--------|
+| Story titles | Georgia, Times New Roman, serif | Bold |
+| Body text | System sans-serif (Geist) | Light/Regular |
+| Badges/labels | System sans-serif | Medium |
+| UI controls | System sans-serif | Semibold |
+
+Font sizes are bumped up from standard to accommodate young readers (ages 6-12).
+
+## Iconography
+
+| Icon | Context |
+|------|---------|
+| Lamp | Home screen — warm, ritual feel |
+| Star | Read indicator on stories |
+| Books | Browse Stories button |
+| Gift | Surprise Me random story |
+| Gear | Settings (SVG icon) |
+| Sparkle | Goodnight card |
+
+## Animation
+
+| Animation | Duration | Usage |
+|-----------|----------|-------|
+| Lamp pulse | CSS animate-pulse | Home screen lamp glow |
+| Slide up | 0.3s ease-out | BookPreview overlay |
+| Fade in/out | 2s/3s | Background music |
+
+## Logos & Favicons
+
+Located in `public/`:
+- `favicon.ico` — 16x16, 32x32, 48x48
+- `favicon-16x16.png`, `favicon-32x32.png`
+- `apple-touch-icon.png` — 180x180
+- `logo-full.png` — 1456x816 (OG image)
+- `site.webmanifest` — PWA manifest

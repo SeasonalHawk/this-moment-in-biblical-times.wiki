@@ -1,22 +1,38 @@
-# This Moment in Biblical Times — Wiki
+# This Moment in Biblical Times
 
-Complete documentation for the AI-powered biblical times storytelling app.
+AI-powered Bible bedtime stories for children ages 6-12 with voice narration.
 
-## About
+## Features
 
-This Moment in Biblical Times is an AI-powered biblical times storytelling application with voice narration. Pick any calendar date and discover the biblical and ancient world events, prophecies fulfilled, and sacred moments that shaped civilization. Every story is a 150-200 word immersive vignette narrated aloud with atmospheric background music. Based on This Moment in History, retuned for biblical and ancient world history. Built with Next.js 16, Anthropic Claude Haiku 4.5, and ElevenLabs Flash v2.5.
+- **Storybook Lamp** — warm home screen with Tonight's Story ready to play
+- **65+ Bible Stories** — curated catalog across 5 categories (Old Testament Adventures, New Testament Stories, Parables & Teachings, Heroes of Faith, Miracles & Wonders)
+- **Bookshelf Browse** — category-organized library with read/unread tracking
+- **Immersive Narration** — AI-generated 2nd-person bedtime retellings with ElevenLabs TTS
+- **Bible Version Config** — NABRE default, switchable to NIV, KJV, ESV, NLT, NKJV (parent-facing settings)
+- **Scripture Citations** — footer citations with actual verse text for parents
+- **Goodnight Card** — story ends with a blessing and music fade-out
+- **Progress Tracking** — tracks stories heard via localStorage
 
-## Table of Contents
+## Pages
 
-- **[Getting Started](Getting-Started)** — Setup prerequisites, installation, running the dev server
-- **[Architecture](Architecture)** — System design, tech stack, data flow, API endpoints, component tree, design patterns
-- **[Guide](Guide)** — How the code works, AI pipeline, prompt philosophy, MVP methodology, how to extend
-- **[Operations](Operations)** — API costs breakdown, security model, rate limiting, cost optimization
-- **[Releases](Releases)** — Version history from MVP 1 through v1.1.0 with shipping dates
-- **[Roadmap](Roadmap)** — Competitive landscape, feature priorities, monetization strategy, long-term vision
-- **[Assets](Assets)** — Branding system, Midjourney prompt library, PWA configuration
-- **[Contributing](Contributing)** — Branch workflow, commit conventions, PR process
+| Page | Description |
+|------|-------------|
+| [Architecture](Architecture) | File map, data flow, component hierarchy |
+| [Guide](Guide) | Developer setup, component reference, configuration |
+| [Operations](Operations) | API costs, rate limiting, deployment |
+| [Releases](Releases) | Version history and changelog |
+| [Roadmap](Roadmap) | Future plans and feature ideas |
+| [Assets](Assets) | Branding, color palette, typography |
+| [Contributing](Contributing) | How to contribute, conventions |
+| [Getting Started](Getting-Started) | Full walkthrough for new users |
 
----
+## Tech Stack
 
-Built with Kajiro IQ Pro | Kenneth Benavides | https://kajiro.org
+| Layer | Technology |
+|-------|-----------|
+| Framework | Next.js 16 (App Router), React 19, TypeScript |
+| Styling | Tailwind CSS 4 |
+| AI | Anthropic Claude (Haiku 4.5) with tool use |
+| TTS | ElevenLabs (Adam voice, Flash v2.5) |
+| Testing | Vitest + React Testing Library (242 tests) |
+| Prompt Framework | Kajiro IQ Pro |

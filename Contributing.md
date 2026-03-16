@@ -1,89 +1,84 @@
 # Contributing
 
-Branch workflow, commit conventions, and PR process for all contributors.
+## Getting Started
 
-## Package Management
-
-This project uses **pnpm only** — never npm or yarn for any operation.
-
-- Use `pnpm` for all package commands (`pnpm install`, `pnpm add`, `pnpm remove`)
-- Use `pnpm dlx` instead of `npx`
-- Never generate `package-lock.json` or `yarn.lock`
-- Always commit `pnpm-lock.yaml` to git
+1. Fork the repository
+2. Clone your fork: `git clone https://github.com/YOUR_USERNAME/this-moment-in-biblical-times.git`
+3. Install: `pnpm install`
+4. Create `.env.local` with your API keys
+5. Run dev server: `pnpm dev`
+6. Run tests: `pnpm test`
 
 ## Branch Model
 
-| Branch | Protection | Purpose |
-|--------|-----------|---------|
-| `main` | Protected — PR required, no direct push, no force push, no delete | Stable release branch |
-| `dev` | Direct push allowed, no force push, no delete | Active development |
-| `prod` | Protected — PR required, no direct push, no force push, no delete | Production deployment |
-| Feature branches | Unrestricted | New work in progress |
+| Branch | Purpose |
+|--------|---------|
+| `main` | Production-ready code |
+| `dev` | Integration branch |
+| `feature/*` | New features |
+| `fix/*` | Bug fixes |
 
-### Feature Branch Naming
+## Conventions
 
-All feature branches are created from `dev`:
+### Package Manager
+**pnpm only.** Do not use npm or yarn.
 
-- `feat/xxx` or `feature/xxx` — new features
-- `fix/xxx` — bug fixes
-- `mvp/xxx` — milestone features
+### Commits
+Use conventional commit format:
+- `feat: add new story to catalog`
+- `fix: resolve audio playback on Safari`
+- `docs: update wiki architecture page`
+- `test: add StoryPlayer rendering tests`
 
-### Promotion Flow
+### Components
+- Client components use `'use client'` directive
+- Props interfaces defined above the component
+- JSDoc comment describing the component purpose
+- Tailwind classes for styling (no CSS modules)
+
+### File Naming
+
+| Type | Convention | Example |
+|------|-----------|---------|
+| Components | PascalCase | `StoryPlayer.tsx` |
+| Hooks | camelCase with use prefix | `useBibleStory.ts` |
+| Libraries | camelCase | `bibleStories.ts` |
+| Tests | *.test.ts(x) matching source | `StoryPlayer.test.tsx` |
+
+### Testing
+- Vitest + React Testing Library
+- Test files in `src/__tests__/`
+- All new components need tests
+- Run `pnpm test` before submitting PR
+
+## Project Structure
 
 ```
-feature → dev → main → prod
+src/
+├── app/             # Pages and API routes
+│   ├── page.tsx     # Home (Storybook Lamp)
+│   └── api/         # Pipeline, history, TTS routes
+├── components/      # React components
+├── hooks/           # Custom React hooks
+├── lib/             # Shared utilities and data
+└── __tests__/       # All test files
 ```
 
-- Feature branches merge to `dev` (direct push or PR)
-- `dev` merges to `main` via PR (required — main is protected)
-- `main` merges to `prod` via PR (required — prod is protected)
+## Adding a New Story
 
-## Conventional Commits
+1. Open `src/lib/bibleStories.ts`
+2. Add a new entry to the `BIBLE_STORIES` array:
 
-All commits follow the conventional commit format:
-
+```typescript
+{
+  id: 'your-story-slug',
+  title: 'Your Story Title',
+  testament: 'Old Testament', // or 'New Testament'
+  category: 'Heroes of Faith', // one of STORY_CATEGORIES
+  themes: ['Courage', 'Faith'], // from STORY_THEMES
+  scriptureRef: 'Book Chapter:Verses',
+  teaser: 'A one-line hook for the story preview.',
+},
 ```
-type(scope): description
-```
 
-### Commit Types
-
-| Type | Purpose |
-|------|---------|
-| `feat` | New feature |
-| `fix` | Bug fix |
-| `docs` | Documentation changes |
-| `chore` | Maintenance tasks (deps, config) |
-| `refactor` | Code restructuring without behavior change |
-| `test` | Adding or updating tests |
-| `style` | Formatting, whitespace, semicolons |
-| `perf` | Performance improvements |
-| `ci` | CI/CD configuration |
-| `build` | Build system changes |
-
-## PR Process
-
-1. **Feature PRs** merge to `dev` — can be direct push or PR
-2. **dev to main** — via PR (required by branch protection)
-3. **main to prod** — via PR (required by branch protection)
-4. Promotion PRs (dev to main, main to prod) require a documentation check — verify README is current and relevant wiki pages are updated
-
-## Documentation
-
-- Wiki updates must accompany any feature that changes documented behavior
-- Test count changes must update the Testing section in README.md and the relevant wiki page
-- README.md must not exceed 150 lines; all narrative documentation lives in the GitHub Wiki
-
-## Semantic Versioning
-
-This project follows semantic versioning: **MAJOR.MINOR.PATCH**
-
-| Component | When to Increment | Example |
-|-----------|-------------------|---------|
-| **MAJOR** | Significant capability milestone or breaking changes | v1.0.0 = fully working product |
-| **MINOR** | New feature or MVP shipped | v1.1.0 = branding system added |
-| **PATCH** | Bug fixes and small improvements | v1.1.1 = autoplay fix |
-
-Releases are tagged on `main` using: `git tag -a vX.Y.Z -m "Release vX.Y.Z"`
-
-The `package.json` version must match the release tag before promoting to prod.
+3. Run `pnpm test` to verify
