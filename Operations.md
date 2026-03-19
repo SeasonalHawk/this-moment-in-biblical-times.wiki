@@ -2,14 +2,39 @@
 
 ## API Costs
 
-Each story generation incurs two API costs:
+### On-Demand Generation (per story play)
 
 | Service | Model | Pricing | Typical Cost |
 |---------|-------|---------|-------------|
-| Anthropic Claude | Haiku 4.5 | $0.80/1M input, $4/1M output | ~$0.002/story |
-| ElevenLabs | Flash v2.5 | Per character | ~$0.01/story |
+| Anthropic Claude | Haiku 4.5 | $1.00/1M input, $5.00/1M output | ~$0.003/story |
+| ElevenLabs | Flash v2.5 | ~$0.11/1K chars | ~$0.142/story |
+| **Total per play** | | | **~$0.145** |
 
-Estimated cost per story: **~$0.012**
+TTS dominates at 98% of the cost. Claude generation is negligible.
+
+### Pre-Built Stories (recommended)
+
+Pre-generate all stories once for **~$10.29 total**, then serve as static files with **$0.00 per play**.
+
+```bash
+pnpm generate-story birth-of-jesus   # One story (~$0.15)
+pnpm generate-all                     # All 71 stories (~$10.29)
+```
+
+See [Guide > Pre-Built Story System](Guide#pre-built-story-system) for details.
+
+### Cost Calculation Utilities
+
+`src/lib/costs.ts` provides:
+
+```typescript
+const CLAUDE_INPUT_COST_PER_TOKEN = 1.0 / 1_000_000;   // $1.00 / 1M
+const CLAUDE_OUTPUT_COST_PER_TOKEN = 5.0 / 1_000_000;  // $5.00 / 1M
+const ELEVENLABS_COST_PER_CHAR = 0.00011;              // $0.11 / 1K chars
+
+calculateCost({ inputTokens, outputTokens, ttsCharacters }) → number
+formatCost(dollars) → string  // "~$0.12" or "<$0.01"
+```
 
 ## Rate Limiting
 
@@ -19,6 +44,7 @@ IP-based rate limiting via `src/lib/rateLimit.ts`:
 |---------|---------|-------------|
 | Max requests per window | 10 | `RATE_LIMIT_MAX` |
 | Window duration | 60s | `RATE_LIMIT_WINDOW_MS` |
+| Sweep interval | 5 min | (hardcoded) |
 
 ## Bible Version Configuration
 
@@ -32,7 +58,7 @@ Supported: `NABRE`, `NIV`, `KJV`, `ESV`, `NLT`, `NKJV`
 
 ### Per-Device Override
 
-Users can change the Bible version via the in-app Settings page. This saves to localStorage and overrides the env default for that device.
+Users can change the Bible version and follow-along preference via the in-app Settings page. These save to localStorage and override env defaults for that device.
 
 ## localStorage Schema
 
@@ -40,6 +66,9 @@ Users can change the Bible version via the in-app Settings page. This saves to l
 |-----|------|-------------|
 | `storiesHeard` | `Record<string, number>` | Map of storyId → timestamp when heard |
 | `bibleVersion` | `string` | User's Bible version preference |
+| `followAlong` | `string` | "true" or "false" — word highlighting preference |
+| `tonight-index` | `string` | Current story index in daily rotation |
+| `tonight-date` | `string` | ISO date of last rotation |
 
 ## Security
 
@@ -60,3 +89,5 @@ Deploy to Vercel:
 The app uses Next.js App Router with static + dynamic routes:
 - `/` — Static (prerendered)
 - `/api/*` — Dynamic (server-rendered on demand)
+
+Pre-built stories in `public/stories/` are served as static assets by Vercel at zero cost.

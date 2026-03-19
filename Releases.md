@@ -1,5 +1,39 @@
 # Releases
 
+## v2.1.0 — Follow-Along, Pre-Built Stories & Audio Overhaul
+
+**Date:** March 2026
+
+### What Changed
+
+**New Features:**
+- **Follow-along word highlighting** — karaoke-style amber glow tracks the currently-spoken word during narration, using character-level alignment from ElevenLabs `/with-timestamps`
+- **Pre-built static story framework** — generation scripts pre-generate audio + alignment + story text as static files; app checks for pre-built assets first and falls back to on-demand pipeline
+- **Holiday Stories category** — 16 stories following the liturgical calendar (Advent → Pentecost), displayed as the first bookshelf row
+- **Follow Along setting** — toggleable in Settings (on by default)
+- **Story catalog expanded** to 71 stories across 6 categories
+
+**Audio Overhaul:**
+- Switched to **Moonlit narrator** voice (warm bedtime voice, ID: `oTQK6KgOJHp8UGGZjwUu`)
+- Replaced 3 old background tracks with **Moonlit Storytime Lullaby**
+- Added `playBlob()` method to useTextToSpeech for static audio playback
+
+**Architecture Changes:**
+- New: `alignment.ts` (character-to-word timing mapper)
+- New: `staticStory.ts` (pre-built story loader)
+- New: `HighlightedText.tsx` (word-level highlighting component)
+- New: `useWordHighlight.ts` (audio sync → word index at 60Hz)
+- New: `scripts/generate-story.ts`, `scripts/generate-all.ts` (pre-generation CLI tools)
+- Modified: `page.tsx` (pre-built check before pipeline), `Settings.tsx` (follow-along toggle)
+- Modified: `pipeline/route.ts` (alignment data in audio response)
+- Fixed: StoryPlayer close button uses `div[role="button"]` to avoid nested `<button>` hydration error
+
+**Tests:**
+- 277 tests across 17 files (was 245 across 14)
+- New test files: `alignment.test.ts`, `HighlightedText.test.tsx`, `useWordHighlight.test.ts`
+
+---
+
 ## v2.0.0 — Bible Bedtime Stories (Major Redesign)
 
 **Date:** March 2026

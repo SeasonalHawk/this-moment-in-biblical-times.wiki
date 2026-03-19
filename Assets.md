@@ -36,6 +36,13 @@ Font sizes are bumped up from standard to accommodate young readers (ages 6-12).
 | Gear | Settings (SVG icon) |
 | Sparkle | Goodnight card |
 
+## Audio
+
+| Asset | File | Description |
+|-------|------|-------------|
+| Background Music | `public/audio/moonlit-storytime-lullaby.mp3` | Calming bedtime lullaby, fades in at 12% volume |
+| Story Narration | ElevenLabs TTS (Moonlit narrator) | Generated on-demand or pre-built as static MP3 |
+
 ## Animation
 
 | Animation | Duration | Usage |
@@ -43,6 +50,7 @@ Font sizes are bumped up from standard to accommodate young readers (ages 6-12).
 | Lamp pulse | CSS animate-pulse | Home screen lamp glow |
 | Slide up | 0.3s ease-out | BookPreview overlay |
 | Fade in/out | 2s/3s | Background music |
+| Word highlight | 60Hz (rAF) | Follow-along amber glow tracking |
 
 ## Logos & Favicons
 
